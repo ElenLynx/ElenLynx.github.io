@@ -1,0 +1,25 @@
+# Всем поисковым роботам и роботам нейросетей можно читать весь сайт.
+
+User-agent: *
+Allow: /
+
+# Роботы нейросетей и поисковиков: разрешены явно.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: YandexBot
+User-agent: YandexAdditional
+Allow: /
+
+Sitemap: https://elenlynx.github.io/sitemap.xml
