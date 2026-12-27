@@ -58,12 +58,6 @@
     </fieldset>
 
     <fieldset>
-      <h2>Дополнительные услуги</h2>
-      <p class="hint">Отметьте, что хотите лично вы: я привезу нужное оборудование.</p>
-      <div data-list="extra"></div>
-    </fieldset>
-
-    <fieldset>
       <h2>Самочувствие</h2>
       <p class="hint">Расскажите, если мне важно что-то учесть. Чаще всего достаточно подобрать режим помягче.</p>
       <div data-list="health"></div>
@@ -86,6 +80,12 @@
       <p class="q">Холодная купель или обливание?</p>
       <div data-list="cold"></div>
       <label class="f">Что ещё мне важно знать <textarea name="more" rows="3"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <h2>Дополнительные услуги</h2>
+      <p class="hint">Отметьте, что хотите лично вы: я привезу нужное оборудование.</p>
+      <div data-list="extra"></div>
     </fieldset>
 
     <fieldset>
@@ -152,11 +152,11 @@ form.addEventListener('submit', e => {
   if (miss.length) { $('done').hidden = true; return; }
   const L = ['АНКЕТА ПЕРЕД ПАРЕНИЕМ', 'Имя: ' + v('name')], add = (t, k) => v(k) && L.push(t + ': ' + v(k));
   add('Возраст', 'age'); add('Дата и время', 'date'); add('Гостей', 'people'); add('Часов', 'hours'); add('Баня', 'bath');
-  L.push('', 'Дополнительно:', ...many('extra').map(x => '• ' + x), '', 'САМОЧУВСТВИЕ: ' + v('health')); add('Учесть', 'healthmore'); L.push('');
+  L.push('', 'САМОЧУВСТВИЕ: ' + v('health')); add('Учесть', 'healthmore'); L.push('');
   L.push('АЛЛЕРГИЯ:', ...many('allergy').map(x => '• ' + x)); add('Подробнее', 'allergymore');
   L.push('', 'Лекарства: ' + (v('meds') || 'не указаны'));
   add('Жар', 'heat'); add('Купель', 'cold'); add('Важно знать', 'more');
-  L.push('', 'Согласие на хранение анкеты: да');
+  L.push('', 'ДОПОЛНИТЕЛЬНО:', ...many('extra').map(x => '• ' + x), '', 'Согласие на хранение анкеты: да');
   message = L.join('\n');
   $('out').textContent = message; $('done').hidden = false; $('share').hidden = !navigator.share;
   $('copied').textContent = ''; $('doneh').focus(); $('done').scrollIntoView();
