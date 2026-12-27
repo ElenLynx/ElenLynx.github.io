@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Анкета перед парением · Елена Орлова</title>
+<style>
+  :root { --milk:#F8F0DA; --steam:#F0CEA4; --caramel:#C38759; --cherry:#831406; --choc:#4B2A18; --card:#FDF7E9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--milk); color:var(--choc); font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; }
+  .wrap { max-width:640px; margin:0 auto; padding:28px 18px 60px; }
+  h1,h2 { font-family:Georgia,serif; font-weight:normal; line-height:1.2; }
+  h1 { font-size:32px; margin:0 0 10px; }
+  h2 { font-size:23px; margin:0 0 4px; }
+  a { color:var(--cherry); }
+  .hint { font-size:15px; color:#7A5236; margin:0 0 12px; }
+  fieldset { border:1px solid var(--steam); border-radius:18px; background:var(--card); padding:20px 18px; margin:18px 0 0; min-width:0; }
+  .f { display:block; margin:14px 0 0; font-weight:600; }
+  .f input,.f textarea { display:block; width:100%; margin-top:5px; padding:11px 12px; font:inherit; font-weight:normal; color:inherit; background:#fff; border:1px solid var(--caramel); border-radius:10px; }
+  .q { margin:16px 0 4px; font-weight:600; }
+  .o { display:flex; gap:12px; align-items:flex-start; padding:9px 0; border-top:1px solid rgba(195,135,89,.25); cursor:pointer; }
+  .o input { width:22px; height:22px; margin:2px 0 0; flex:none; accent-color:var(--cherry); }
+  .btn { display:block; width:100%; padding:15px; margin-top:20px; border:0; border-radius:999px; background:var(--cherry); color:var(--milk); font:inherit; font-size:18px; cursor:pointer; text-align:center; text-decoration:none; }
+  .soft { background:none; border:1.5px solid var(--caramel); color:var(--choc); margin-top:12px; }
+  #err { color:var(--cherry); font-weight:600; margin:14px 0 0; }
+  #out { white-space:pre-wrap; background:#fff; border-radius:10px; padding:14px; font-size:15px; overflow-wrap:anywhere; }
+  :focus-visible { outline:3px solid #E57730; outline-offset:2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Анкета перед парением</h1>
+  <p>Займёт 2–3 минуты. По ответам я подберу бережный режим и возьму с собой всё нужное.</p>
+  <p class="hint"><a href="./">← На главную</a></p>
+  <p class="hint">Сайт ничего не сохраняет и никуда не передаёт. В конце получится готовое сообщение, вы сами отправите его мне.</p>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <h2>О вас</h2>
+      <label class="f">Имя <input name="name" autocomplete="given-name"></label>
+      <label class="f">Возраст <input name="age" inputmode="numeric"></label>
+    </fieldset>
+
+    <fieldset>
+      <h2>О встрече</h2>
+      <p class="hint">Заполняет тот, кто записывает компанию. Остальные гости могут пропустить.</p>
+      <label class="f">Дата и время <input name="date"></label>
+      <label class="f">Сколько вас будет <input name="people" inputmode="numeric"></label>
+      <label class="f">На сколько часов (от 2) <input name="hours" inputmode="numeric"></label>
+      <label class="f">Какая баня <input name="bath" placeholder="Название, адрес или «помогите выбрать»"></label>
+    </fieldset>
+
+    <fieldset>
+      <h2>Дополнительные услуги</h2>
+      <p class="hint">Отметьте, что хотите лично вы: я привезу нужное оборудование.</p>
+      <div data-list="extra"></div>
+    </fieldset>
+
+    <fieldset>
+      <h2>Здоровье</h2>
+      <p class="hint">Отметьте, что есть сейчас или было раньше. Это не всегда запрет: подберу мягкий режим или попрошу сначала посоветоваться с врачом.</p>
+      <div data-list="health"></div>
+      <label class="f">Лекарства, которые принимаете постоянно <input name="meds"></label>
+    </fieldset>
+
+    <fieldset>
+      <h2>Аллергия</h2>
+      <p class="hint">В парении бывают веники, травы, хвоя, скрабы и эфирные масла, а к чаю — лакомства. Отметьте, на что у вас аллергия или непереносимость.</p>
+      <div data-list="allergy"></div>
+      <label class="f">На что ещё или подробнее <input name="allergymore" placeholder="Например: полынь, арахис, цитрусы"></label>
+    </fieldset>
+
+    <fieldset>
+      <h2>Как вам приятно</h2>
+      <p class="q">Какой жар вы любите?</p>
+      <div data-list="heat"></div>
+      <p class="q">Холодная купель или обливание?</p>
+      <div data-list="cold"></div>
+      <label class="f">Что ещё мне важно знать <textarea name="more" rows="3"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <label class="o" style="border:0"><input type="checkbox" name="agree"><span>Я ответил(а) честно и согласен(на), чтобы Елена Орлова хранила анкету и использовала её только для проведения парений. Если во время парения станет плохо, сразу скажу.</span></label>
+    </fieldset>
+
+    <p id="err" role="alert"></p>
+    <button class="btn" type="submit">Подготовить сообщение</button>
+  </form>
+
+  <fieldset id="done" hidden>
+    <h2 tabindex="-1" id="doneh">Готово, осталось отправить</h2>
+    <p class="hint">Проверьте текст. Если что-то не так, поправьте ответы выше и нажмите «Подготовить сообщение» ещё раз.</p>
+    <div id="out"></div>
+    <button class="btn" type="button" id="share" hidden>Отправить через приложение</button>
+    <button class="btn" type="button" id="copy">Скопировать и открыть ВКонтакте</button>
+    <p class="hint" id="copied" role="status" style="margin-top:12px"></p>
+    <p class="hint" style="margin-top:16px"><b>В день бани</b> напишите мне, если появились температура или простуда, раны или высыпания, вы выпили алкоголь или начались месячные. Плотно поешьте не позже чем за 1,5 часа.</p>
+  </fieldset>
+</div>
+
+<script>
+const lists = {
+  extra: ['checkbox', ['Пенная помывка натуральной мочалкой, 1500 ₽', 'Обёртывание, 1500 ₽', 'Веничная помывка с элементами массажа, 20 минут, 2000 ₽', 'Индивидуальное парение, 20 минут, 2000 ₽', 'Массаж лица, 20 минут, 2000 ₽', 'Массаж шейно-воротниковой зоны, 20 минут, 2000 ₽', 'Массаж ног, 20 минут, 2000 ₽', 'Мастер-класс (обсудим отдельно)', 'Ничего не нужно']],
+  health: ['checkbox', ['Болезни сердца и сосудов: инфаркт, инсульт, боли в сердце, сбои ритма', 'Высокое или низкое давление', 'Тромбы, тромбофлебит, варикоз', 'Онкологические заболевания', 'Эпилепсия, судороги, обмороки', 'Бронхиальная астма, болезни лёгких', 'Сахарный диабет', 'Болезни почек, печени, щитовидной железы', 'Глаукома (повышенное давление внутри глаза)', 'Склонность к кровотечениям', 'Операция или серьёзная травма за последние полгода', 'Хроническая болезнь, которая сейчас обострилась', 'Беременность', 'Ничего из этого нет']],
+  allergy: ['checkbox', ['Травы и цветение', 'Берёзовый, дубовый или другой веник', 'Хвоя (пихта, ель, можжевельник)', 'Эфирные масла и ароматы', 'Мёд и продукты пчеловодства', 'Орехи', 'Другие продукты', 'Косметика, соль, глина', 'Аллергии нет']],
+  heat: ['radio', ['Мягкий', 'Средний', 'Погорячее', 'Парюсь впервые']],
+  cold: ['radio', ['Хочу', 'Не хочу', 'Решу на месте']]
+};
+for (const box of document.querySelectorAll('[data-list]')) {
+  const [type, items] = lists[box.dataset.list];
+  for (const text of items) {
+    const l = document.createElement('label'); l.className = 'o';
+    const i = document.createElement('input'); i.type = type; i.name = box.dataset.list; i.value = text;
+    const s = document.createElement('span'); s.textContent = text;
+    l.append(i, s); box.append(l);
+  }
+  // Последний пункт («ничего») снимает остальные, и наоборот
+  if (type === 'checkbox') box.addEventListener('change', e => {
+    const all = [...box.querySelectorAll('input')], none = all[all.length - 1];
+    if (!e.target.checked) return;
+    if (e.target === none) all.slice(0, -1).forEach(x => x.checked = false); else none.checked = false;
+  });
+}
+const form = document.getElementById('form'), $ = id => document.getElementById(id);
+let message = '';
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(form), v = k => (d.get(k) || '').trim(), many = k => d.getAll(k);
+  const miss = [];
+  if (!v('name')) miss.push('имя');
+  if (!many('health').length) miss.push('раздел «Здоровье» (если всё хорошо, отметьте «Ничего из этого нет»)');
+  if (!many('allergy').length && !v('allergymore')) miss.push('раздел «Аллергия» (или «Аллергии нет»)');
+  if (!many('extra').length) miss.push('дополнительные услуги (или «Ничего не нужно»)');
+  if (!d.get('agree')) miss.push('согласие внизу');
+  $('err').textContent = miss.length ? 'Осталось заполнить: ' + miss.join('; ') + '.' : '';
+  if (miss.length) { $('done').hidden = true; return; }
+  const L = ['АНКЕТА ПЕРЕД ПАРЕНИЕМ', 'Имя: ' + v('name')], add = (t, k) => v(k) && L.push(t + ': ' + v(k));
+  add('Возраст', 'age'); add('Дата и время', 'date'); add('Гостей', 'people'); add('Часов', 'hours'); add('Баня', 'bath');
+  L.push('', 'Дополнительно:', ...many('extra').map(x => '• ' + x), '', 'Здоровье:', ...many('health').map(x => '• ' + x), '');
+  L.push('АЛЛЕРГИЯ:', ...many('allergy').map(x => '• ' + x)); add('Подробнее', 'allergymore');
+  L.push('', 'Лекарства: ' + (v('meds') || 'не указаны'));
+  add('Жар', 'heat'); add('Купель', 'cold'); add('Важно знать', 'more');
+  L.push('', 'Согласие на хранение анкеты: да');
+  message = L.join('\n');
+  $('out').textContent = message; $('done').hidden = false; $('share').hidden = !navigator.share;
+  $('copied').textContent = ''; $('doneh').focus(); $('done').scrollIntoView();
+});
+$('share').onclick = () => navigator.share({ text: message }).catch(() => {});
+$('copy').onclick = async () => {
+  let ok = true;
+  try { await navigator.clipboard.writeText(message); } catch { ok = false; }
+  $('copied').innerHTML = (ok ? 'Текст скопирован. ' : 'Не получилось скопировать: выделите текст выше и скопируйте сами. ')
+    + 'Откройте <a href="https://vk.me/orlova_lifeline" target="_blank" rel="noopener">переписку со мной</a>, вставьте текст и отправьте.';
+  if (ok) window.open('https://vk.me/orlova_lifeline', '_blank', 'noopener');
+};
+</script>
+</body>
+</html>
