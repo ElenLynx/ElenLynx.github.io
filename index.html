@@ -246,22 +246,30 @@
     .facts dd { margin-bottom: 8px; }
     .contacts b { display: block; }
   }
+
+  /* Верх страницы с фото: на компьютере фото сбоку, на телефоне сверху */
+  .hero .wrap { max-width: 1080px; display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 52px; align-items: center; }
+  .portrait { display: block; width: 100%; height: auto; border-radius: 24px; box-shadow: 0 14px 40px rgba(74,52,40,.18); }
+  .hero-text { text-align: left; }
+  .hero-text .kicker { margin-top: 0; }
+  .hero-text .lead, .hero-text .mission { margin-left: 0; margin-right: 0; }
+  .hero-text .btns { justify-content: flex-start; }
+  @media (max-width: 800px) {
+    .hero { padding-top: 22px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 26px; }
+    .portrait { max-width: 440px; margin: 0 auto; }
+    .hero-text { text-align: center; }
+    .hero-text .lead, .hero-text .mission { margin-left: auto; margin-right: auto; }
+    .hero-text .btns { justify-content: center; }
+  }
 </style>
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap">
-    <svg class="emblem" viewBox="0 0 96 96" role="img" aria-label="Пар над чашей с ароматом">
-      <circle cx="48" cy="48" r="46" fill="#F3DDD6" stroke="#A9B388" stroke-width="1.5"/>
-      <g fill="none" stroke="#A9B388" stroke-width="3" stroke-linecap="round">
-        <path d="M37 53 c-6 -7 6 -11 0 -18 c-4 -5 1 -9 1 -13"/>
-        <path d="M48 53 c-6 -8 7 -12 0 -20 c-4 -5 1 -10 1 -14"/>
-        <path d="M59 53 c-6 -7 6 -11 0 -18 c-4 -5 1 -9 1 -13"/>
-      </g>
-      <path d="M25 58 H71 Q69 76 48 76 Q27 76 25 58 Z" fill="#5E6840"/>
-      <circle cx="48" cy="66" r="3" fill="#D9A59A"/>
-    </svg>
+    <img class="portrait" src="elena-orlova.jpg" width="1000" height="1500" alt="Елена Орлова, мастер фасциального массажа и пармастер в Челябинске">
+    <div class="hero-text">
     <p class="kicker">Фасциальный массаж · Парение · Ароматерапия · Женские арома-встречи</p>
     <h1>Елена Орлова</h1>
     <p class="lead">Мастер фасциального массажа, пармастер и аромапрактик в Челябинске. Работаю с эфирными маслами doTERRA, провожу женские арома-встречи. Одна из основательниц бренда банного текстиля «ЛиВ».</p>
@@ -271,6 +279,7 @@
       <a class="btn btn-soft" href="#services">Чем я занимаюсь</a>
       <a class="btn btn-soft" href="#prices">Цены</a>
       <a class="btn btn-soft" href="anketa.html">Анкета перед парением</a>
+    </div>
     </div>
   </div>
 </header>
