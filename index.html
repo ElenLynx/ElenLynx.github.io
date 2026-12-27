@@ -42,7 +42,7 @@
       "isPartOf": { "@id": "https://elenlynx.github.io/#website" },
       "mainEntity": { "@id": "https://elenlynx.github.io/#person" },
       "inLanguage": "ru",
-      "dateModified": "2026-12-22"
+      "dateModified": "2026-12-27"
     },
     {
       "@type": "Person",
@@ -65,10 +65,16 @@
         { "@type": "EducationalOccupationalCredential", "name": "Курс «Баня как искусство»", "credentialCategory": "курс", "dateCreated": "2026-08" }
       ],
       "makesOffer": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Фасциальный массаж", "areaServed": "Челябинск" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Парение в бане", "areaServed": "Челябинск" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ароматерапия с эфирными маслами doTERRA", "areaServed": "Челябинск" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Женские встречи", "areaServed": "Челябинск" } }
+        {"@type": "Offer", "price": "4000", "priceCurrency": "RUB", "itemOffered": {"@type": "Service", "name": "Массаж «Ритуал любви к себе. Тело»", "description": "75 минут фасциального массажа всего тела, ароматерапия, чай с лакомствами", "areaServed": "Челябинск"}},
+        {"@type": "Offer", "price": "3000", "priceCurrency": "RUB", "itemOffered": {"@type": "Service", "name": "Массаж «Ритуал любви к себе. Лицо»", "description": "60 минут фасциального массажа лица и верхней части тела, ароматерапия, чай с лакомствами", "areaServed": "Челябинск"}},
+        {"@type": "Offer", "price": "7000", "priceCurrency": "RUB", "itemOffered": {"@type": "Service", "name": "Массаж «Двойное удовольствие»", "description": "Массаж тела и лица, 2 часа", "areaServed": "Челябинск"}},
+        {"@type": "Offer", "price": "10000", "priceCurrency": "RUB", "itemOffered": {"@type": "Service", "name": "Массаж «Всё включено»", "description": "Массаж тела и лица, аромапрактика и личный парфюм 5 мл, около 3 часов", "areaServed": "Челябинск"}},
+        {"@type": "Offer", "price": "2000", "priceCurrency": "RUB", "itemOffered": {"@type": "Service", "name": "Личный парфюм, 3 мл", "description": "Встреча, на которой создаётся натуральный аромат под запрос гостя", "areaServed": "Челябинск"}},
+        {"@type": "Offer", "price": "3500", "priceCurrency": "RUB", "itemOffered": {"@type": "Service", "name": "Личный парфюм, 5 мл", "description": "Встреча, на которой создаётся натуральный аромат под запрос гостя", "areaServed": "Челябинск"}},
+        {"@type": "Offer", "price": "6000", "priceCurrency": "RUB", "itemOffered": {"@type": "Service", "name": "Личный парфюм, 10 мл", "description": "Встреча, на которой создаётся натуральный аромат под запрос гостя", "areaServed": "Челябинск"}},
+        {"@type": "Offer", "price": "7000", "priceCurrency": "RUB", "itemOffered": {"@type": "Service", "name": "Программа парения на 2 часа, до 5 человек", "description": "Цена за всю компанию, аренда бани отдельно. Каждый следующий час 3500 ₽", "areaServed": "Челябинск"}},
+        {"@type": "Offer", "price": "8000", "priceCurrency": "RUB", "itemOffered": {"@type": "Service", "name": "Программа парения на 2 часа, 6–8 человек", "description": "Цена за всю компанию, аренда бани отдельно. Каждый следующий час 4000 ₽", "areaServed": "Челябинск"}},
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Женские встречи", "areaServed": "Челябинск"}}
       ],
       "sameAs": [
         "https://vk.ru/orlova_lifeline",
@@ -112,6 +118,21 @@
           "@type": "Question",
           "name": "Что такое «ЛиВ»?",
           "acceptedAnswer": { "@type": "Answer", "text": "«ЛиВ» — бренд банного текстиля, одна из основательниц которого Елена Орлова. Название значит «Лисица и Волчица. Как огонь и луна. Как пламя и тень». Слоган бренда: «Мягко к телу. Сильно по духу.» Страница бренда во ВКонтакте: vk.ru/liv.textile." }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько стоит фасциальный массаж?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Массаж тела — 4000 ₽ (75 минут), массаж лица и верхней части тела — 3000 ₽ (60 минут), тело и лицо вместе — 7000 ₽ (2 часа). Программа «Всё включено» с аромапрактикой и личным парфюмом — 10 000 ₽ (около 3 часов)." }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько стоит программа парения?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Программы длятся от 2 часов. Для компании до 5 человек 2 часа стоят 7000 ₽, для 6–8 человек — 8000 ₽. Каждый следующий час — 3500 или 4000 ₽. Это цена за всю компанию, аренда бани оплачивается отдельно." }
+        },
+        {
+          "@type": "Question",
+          "name": "Где проходят массаж и парения?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Массаж — в кабинете в Центральном районе Челябинска. На парения Елена выезжает: в баню гостя или в одну из бань Челябинска, поможет выбрать подходящую." }
         },
         {
           "@type": "Question",
@@ -182,6 +203,24 @@
   .card p { margin: 0 0 8px; }
   .card .more { font-size: 15px; color: #7A5236; }
 
+  .prices h3 { font-size: 25px; margin: 34px 0 6px; }
+  .prices .note { margin: 0 0 14px; max-width: 720px; }
+  .plist { list-style: none; margin: 0; padding: 4px 24px; background: var(--card); border: 1px solid var(--steam); border-radius: 18px; }
+  .plist li { display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; padding: 14px 0; border-top: 1px solid rgba(195,135,89,.3); }
+  .plist li:first-child { border-top: 0; }
+  .plist b { font-weight: 600; }
+  .plist .sum { font-weight: 600; color: var(--cherry); white-space: nowrap; text-align: right; }
+  .plist .what { grid-column: 1; font-size: 15px; color: #7A5236; }
+  .ptable { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--steam); border-radius: 18px; overflow: hidden; }
+  .ptable th, .ptable td { padding: 12px 24px; text-align: left; border-top: 1px solid rgba(195,135,89,.3); }
+  .ptable thead th { border-top: 0; background: #F6E2C4; font-weight: 600; }
+  .ptable tbody th { font-weight: normal; }
+  .ptable td { font-weight: 600; color: var(--cherry); white-space: nowrap; }
+  .incl { margin: 18px 0 22px; padding-left: 22px; max-width: 720px; }
+  .incl li { margin-bottom: 8px; }
+  @media (max-width: 560px) { .plist { padding: 4px 16px; } .ptable th, .ptable td { padding: 11px 12px; } }
+
+  .plist.baths li { grid-template-columns: 1fr; }
   .faq h3 { font-size: 21px; margin: 26px 0 6px; }
   .faq p { margin: 0; max-width: 720px; }
 
@@ -223,6 +262,7 @@
     <div class="btns">
       <a class="btn btn-main" href="#contacts">Записаться</a>
       <a class="btn btn-soft" href="#services">Чем я занимаюсь</a>
+      <a class="btn btn-soft" href="#prices">Цены</a>
     </div>
   </div>
 </header>
@@ -236,8 +276,9 @@
     <p>Я провожу женские встречи, а ещё вместе с партнёрами создаю бренд банного текстиля «ЛиВ»: банные шапки я шью сама.</p>
     <dl class="facts">
       <dt>Город</dt><dd>Челябинск</dd>
+      <dt>Где принимаю</dt><dd>массаж — в кабинете в Центральном районе<br>парения — с выездом, можно в вашу баню</dd>
       <dt>Чем занимаюсь</dt><dd>фасциальный массаж, парение в бане, ароматерапия, женские встречи</dd>
-      <dt>Эфирные масла</dt><dd>doTERRA</dd>
+      <dt>Эфирные масла</dt><dd>doTERRA, работаю с ними уже 9 лет</dd>
       <dt>Обучение</dt><dd>2025 — обучение на мастера фасциального массажа<br>август 2026 — курс «Баня как искусство»</dd>
       <dt>Бренд</dt><dd>«ЛиВ» — банный текстиль, одна из основательниц</dd>
     </dl>
@@ -276,6 +317,67 @@
   </div>
 </section>
 
+<section id="prices" class="prices">
+  <div class="wrap">
+    <h2>Цены</h2>
+
+    <h3>Массаж «Ритуал любви к себе»</h3>
+    <p class="note">Каждый сеанс начинается с короткой беседы и знакомства с телом: где живёт напряжение и чего хочется сегодня. В сеанс входят ароматерапия под ваш запрос и чай с лакомствами. Принимаю в кабинете в Центральном районе.</p>
+    <ul class="plist">
+      <li><b>Тело</b><span class="sum">4000 ₽</span><span class="what">75 минут фасциального массажа всего тела</span></li>
+      <li><b>Лицо</b><span class="sum">3000 ₽</span><span class="what">60 минут: лицо и верхняя часть тела</span></li>
+      <li><b>«Двойное удовольствие»: тело и лицо</b><span class="sum">7000 ₽</span><span class="what">2 часа</span></li>
+      <li><b>«Всё включено»</b><span class="sum">10 000 ₽</span><span class="what">Около 3 часов: массаж тела и лица, аромапрактика и личный парфюм (5 мл) под ваш запрос или намерение</span></li>
+    </ul>
+
+    <h3>Личный парфюм</h3>
+    <p class="note">Встреча, на которой мы создаём натуральный аромат из эфирных масел: только ваш, под ваш запрос.</p>
+    <ul class="plist">
+      <li><b>Флакон 3 мл</b><span class="sum">2000 ₽</span></li>
+      <li><b>Флакон 5 мл</b><span class="sum">3500 ₽</span></li>
+      <li><b>Флакон 10 мл</b><span class="sum">6000 ₽</span></li>
+    </ul>
+
+    <h3>Программы парения</h3>
+    <p class="note">Программы длятся от 2 часов: за это время тело успевает прогреться и отдохнуть без спешки. Цена за всю компанию, а не за человека. Баня оплачивается отдельно.</p>
+    <table class="ptable">
+      <thead><tr><th scope="col">Сколько длится</th><th scope="col">До 5 человек</th><th scope="col">6–8 человек</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">2 часа</th><td>7000 ₽</td><td>8000 ₽</td></tr>
+        <tr><th scope="row">3 часа</th><td>10 500 ₽</td><td>12 000 ₽</td></tr>
+        <tr><th scope="row">4 часа</th><td>14 000 ₽</td><td>16 000 ₽</td></tr>
+        <tr><th scope="row">Каждый следующий час</th><td>+ 3500 ₽</td><td>+ 4000 ₽</td></tr>
+      </tbody>
+    </table>
+    <ul class="incl">
+      <li><b>2 часа:</b> церемония первого пара с ароматами, скраб своими руками, коллективное парение, контрасты и ритуал с мак-картами в завершение. Имениннице — отдельный заход.</li>
+      <li><b>3 часа:</b> всё то же, а ещё стол с чаем и лакомствами, бесконтактное парение с вениками и парное парение лёжа вместо коллективного.</li>
+      <li><b>4 часа и дольше:</b> можно включить дополнительные услуги, выберем их вместе.</li>
+    </ul>
+    <p class="note"><b>Дополнительные услуги.</b> Входят в длинные программы или оплачиваются отдельно. Пожалуйста, выберите их заранее, при записи: для них я привожу с собой оборудование.</p>
+    <ul class="plist">
+      <li><b>Пенная помывка</b><span class="sum">1500 ₽ с человека</span></li>
+      <li><b>Веничная промывка</b><span class="sum">по договорённости</span></li>
+      <li><b>Индивидуальное скрабирование и обёртывание</b><span class="sum">по договорённости</span></li>
+      <li><b>Массаж</b><span class="sum">по договорённости</span></li>
+      <li><b>Творческий мастер-класс</b><span class="sum">по договорённости</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="baths" class="prices">
+  <div class="wrap">
+    <h2>Какую баню выбрать</h2>
+    <p class="note">Приеду в вашу баню или в одну из тех, что люблю и советую в Челябинске и рядом. Баню вы бронируете сами, а я помогу выбрать под вашу компанию.</p>
+    <ul class="plist baths">
+      <li><b>Для двоих, семьи и близких друзей</b><span class="what">Уютные бани, лучше всего на четверых, но можно и вшестером: «Рябиновая» на территории отдыха Les (Моховички) и баня «Начало» (Копейск).</span></li>
+      <li><b>Для большой компании и корпоратива</b><span class="what">«Соты» в банном клубе «Мёд» (Рощино) и «Кедровая» на территории отдыха Les (Моховички).</span></li>
+      <li><b>Для красивых кадров и глубокого отдыха</b><span class="what">«Ночь» и «Саман» в банном клубе «Культура» (Малиновка).</span></li>
+      <li><b>В черте города</b><span class="what">Банный клуб «Запарились»: самобытные бани, банный чан на террасе, уютное убранство и вид на огонь в печи.</span></li>
+    </ul>
+  </div>
+</section>
+
 <section id="faq" class="faq">
   <div class="wrap">
     <h2>Вопросы и ответы</h2>
@@ -295,8 +397,14 @@
     <h3>Что такое «ЛиВ»?</h3>
     <p>Бренд банного текстиля, одна из основательниц которого я. Название значит «Лисица и Волчица. Как огонь и луна. Как пламя и тень». Слоган: «Мягко к телу. Сильно по духу.»</p>
 
+    <h3>Где проходят массаж и парения?</h3>
+    <p>Массаж — в моём кабинете в Центральном районе Челябинска. На парения я выезжаю: можно в вашу баню, а если её нет, выберите из <a href="#baths">тех, что я советую</a>.</p>
+
+    <h3>Сколько это стоит?</h3>
+    <p>Массаж — от 3000 ₽, личный парфюм — от 2000 ₽, программа парения — от 7000 ₽ за 2 часа для компании до 5 человек. Подробно — в разделе <a href="#prices">«Цены»</a>.</p>
+
     <h3>Как записаться?</h3>
-    <p>Напишите мне <a href="https://vk.ru/orlova_lifeline">во ВКонтакте</a>. Отвечу и подберу удобное время.</p>
+    <p>Напишите мне <a href="https://vk.ru/orlova_lifeline">во ВКонтакте</a>. Для массажа достаточно желаемого дня. Для парения напишите, пожалуйста, дату, сколько вас будет, на сколько часов, какая баня и нужны ли дополнительные услуги (пенная помывка, веничная промывка, скрабирование и обёртывание, массаж, мастер-класс).</p>
   </div>
 </section>
 
@@ -322,7 +430,7 @@
 
 <footer>
   <div class="wrap">
-    © 2026 Елена Орлова · Страница обновлена 22 декабря 2026 · <a href="llms.txt">Кратко для нейросетей</a>
+    © 2026 Елена Орлова · Страница обновлена 27 декабря 2026 · <a href="llms.txt">Кратко для нейросетей</a>
   </div>
 </footer>
 
