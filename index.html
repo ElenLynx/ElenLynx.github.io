@@ -300,10 +300,14 @@
   #aromat-dnya .wrap > p { margin-left: auto; margin-right: auto; }
   .alead { margin: 0 0 26px; }
   .atable { display: flex; justify-content: center; }
-  .acard { flex: none; width: min(27vw, 190px); margin: 0 10px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1400px; transition: width .6s ease, margin .6s ease, opacity .4s ease, transform .3s ease; -webkit-tap-highlight-color: transparent; }
-  .acard:nth-child(1) { transform: rotate(-4deg) translateY(8px); }
-  .acard:nth-child(3) { transform: rotate(4deg) translateY(8px); }
-  .atable:not(.open) .acard:hover { transform: translateY(-10px); }
+  .acard { flex: none; width: min(15vw, 160px); margin: 0 8px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1400px; transition: width .6s ease, margin .6s ease, opacity .4s ease, transform .3s ease; -webkit-tap-highlight-color: transparent; }
+  .acard:nth-child(1) { transform: rotate(-7deg) translateY(16px); }
+  .acard:nth-child(2) { transform: rotate(-3.5deg) translateY(4px); }
+  .acard:nth-child(4) { transform: rotate(3.5deg) translateY(4px); }
+  .acard:nth-child(5) { transform: rotate(7deg) translateY(16px); }
+  .atable.done:not(.open) { opacity: .55; }
+  .atable.done .acard { cursor: default; }
+  .atable:not(.open):not(.done) .acard:hover { transform: translateY(-10px); }
   .acard:focus-visible { outline: 3px solid var(--cherry); outline-offset: 6px; border-radius: 14px; }
   .ain { display: block; position: relative; aspect-ratio: 3 / 5; transform-style: preserve-3d; transition: transform .9s ease; }
   .ain img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 10px 26px rgba(74,52,40,.25); }
@@ -311,12 +315,14 @@
   .atable.open .acard { width: 0; margin: 0; opacity: 0; pointer-events: none; }
   .atable.open .acard.on { width: min(84vw, 360px); opacity: 1; transform: none; cursor: default; }
   .acard.on.flip .ain { transform: rotateY(180deg); }
-  .asay { margin: 20px 0 0; font-family: Georgia, serif; font-size: 20px; color: var(--cherry); min-height: 1.6em; }
+  .asay { margin: 32px 0 0; font-family: Georgia, serif; font-size: 20px; color: var(--cherry); min-height: 1.6em; }
+  .abye { max-width: 480px; margin: 12px auto 0; }
+  .abye[hidden] { display: none; }
   .abtns { margin: 14px 0 0; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-  .abtns[hidden] { display: none; }
+  .abtns[hidden], .abtns .btn[hidden] { display: none; }
   button.btn { font: inherit; font-size: 16px; background: none; cursor: pointer; }
   .anote { margin: 18px 0 0; font-size: 14px; color: #735A49; }
-  @media (max-width: 640px) { .acard { margin: 0 5px; } }
+  @media (max-width: 640px) { .acard { width: 21vw; margin: 0 -2vw; } }
   @media (prefers-reduced-motion: reduce) { .acard, .ain { transition: none; } }
 </style>
 </head>
@@ -405,14 +411,17 @@
 <section id="aromat-dnya">
   <div class="wrap">
     <h2>Аромат дня</h2>
-    <p class="alead">Сделайте вдох, подумайте о сегодняшнем дне и выберите карту, к которой тянется рука.</p>
+    <p class="alead">Сделайте вдох, подумайте о сегодняшнем дне и выберите карту, к которой тянется рука. В день можно вытянуть две карты.</p>
     <div class="atable" id="atable">
       <button type="button" class="acard" aria-label="Закрытая карта 1"><span class="ain"><img class="aback" src="karty/rubashka.webp" width="560" height="933" alt=""><img class="aface" width="760" height="1267" alt=""></span></button>
       <button type="button" class="acard" aria-label="Закрытая карта 2"><span class="ain"><img class="aback" src="karty/rubashka.webp" width="560" height="933" alt=""><img class="aface" width="760" height="1267" alt=""></span></button>
       <button type="button" class="acard" aria-label="Закрытая карта 3"><span class="ain"><img class="aback" src="karty/rubashka.webp" width="560" height="933" alt=""><img class="aface" width="760" height="1267" alt=""></span></button>
+      <button type="button" class="acard" aria-label="Закрытая карта 4"><span class="ain"><img class="aback" src="karty/rubashka.webp" width="560" height="933" alt=""><img class="aface" width="760" height="1267" alt=""></span></button>
+      <button type="button" class="acard" aria-label="Закрытая карта 5"><span class="ain"><img class="aback" src="karty/rubashka.webp" width="560" height="933" alt=""><img class="aface" width="760" height="1267" alt=""></span></button>
     </div>
     <p class="asay" id="asay" aria-live="polite"></p>
-    <p class="abtns" id="abtns" hidden><a class="btn btn-main" href="#parfum">Создать свой аромат</a> <button type="button" class="btn btn-soft" id="amore">Выбрать другую карту</button></p>
+    <p class="abye" id="abye" aria-live="polite" hidden></p>
+    <p class="abtns" id="abtns" hidden><a class="btn btn-main" href="#parfum">Создать свой аромат</a> <button type="button" class="btn btn-soft" id="amore">Вытянуть вторую карту</button></p>
     <p class="anote">В колоде 69 эфирных масел. Это игра для настроения, а не медицинский совет.</p>
   </div>
 </section>
@@ -583,36 +592,65 @@
 })();
 </script>
 
-<!-- Аромат дня: случайная карта из 69 -->
+<!-- Аромат дня: 5 закрытых карт, случайное масло, не больше 2 карт в день (помнит браузер гостя) -->
 <script>
 (function () {
   var names = ["Базилик", "Бергамот", "Берёза", "Бессмертник", "Валериана", "Ваниль", "Ветивер", "Гавайский сандал", "Гваяковое дерево", "Гвоздика", "Герань", "Голубая пижма", "Голубой лотос", "Грейпфрут", "Грушанка", "Дикий апельсин", "Дугласова пихта", "Жасмин", "Зелёный мандарин", "Иланг-иланг", "Имбирь", "Индийский сандал", "Испанский шалфей", "Кардамон", "Кассия", "Кедр", "Кинза", "Кипарис", "Копайба", "Кориандр", "Корица", "Куркума", "Лаванда", "Ладан", "Лайм", "Лемонграсс", "Лимон", "Лимонный эвкалипт", "Майоран", "Мандарин", "Мелисса", "Мирра", "Можжевельник", "Мята лимонная", "Мята перечная", "Наио", "Нард", "Нероли", "Орегано", "Пачули", "Петитгрейн", "Римская ромашка", "Роза", "Розмарин", "Розовый перец", "Садовая мята", "Сельдерей", "Сибирская пихта", "Тимьян", "Тулси", "Туя", "Тысячелистник", "Фенхель", "Цитронелла", "Чайное дерево", "Чёрная ель", "Чёрный перец", "Шалфей мускатный", "Эвкалипт"];
-  var table = document.getElementById('atable'), say = document.getElementById('asay'), btns = document.getElementById('abtns');
-  var cards = [].slice.call(table.children), last = -1, turn = 0;
-  function pick() { var n; do { n = Math.floor(Math.random() * names.length); } while (n === last); last = n; return n; }
+  var skip = []; // номера карт, которых нет в колоде (с единицы, как в названиях файлов)
+  var LIMIT = 2, KEY = 'aromat-dnya', memory = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var table = $('atable'), say = $('asay'), bye = $('abye'), btns = $('abtns'), more = $('amore');
+  var cards = [].slice.call(table.children), turn = 0, shownDay = today();
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  // Какие карты гость уже вытянул сегодня
+  function drawn() {
+    var v = memory;
+    try { v = JSON.parse(localStorage.getItem(KEY)) || memory; } catch (e) {}
+    return v && v.day === today() && Array.isArray(v.cards) ? v.cards.filter(function (n) { return names[n - 1]; }) : [];
+  }
+  function remember(n) {
+    memory = { day: today(), cards: drawn().concat(n) };
+    try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch (e) {}
+  }
+  function pick() {
+    var used = drawn(), deck = names.map(function (x, k) { return k + 1; }).filter(function (n) { return skip.indexOf(n) < 0 && used.indexOf(n) < 0; });
+    return deck[Math.floor(Math.random() * deck.length)];
+  }
+  function refresh() {
+    var done = drawn().length >= LIMIT;
+    table.classList.toggle('done', done); bye.hidden = !done; more.hidden = done;
+    bye.textContent = done ? 'На сегодня карты сказали всё, что хотели. Побудьте со своим ароматом и приходите завтра: колода будет вас ждать.' : '';
+    return done;
+  }
   cards.forEach(function (c) {
     c.addEventListener('click', function () {
-      if (table.classList.contains('open')) return;
+      if (table.classList.contains('open') || refresh()) return;
       var n = pick(), my = ++turn, face = c.querySelector('.aface'), img = new Image();
+      shownDay = today();
       table.classList.add('open'); c.classList.add('on'); say.textContent = 'Карта открывается…';
       img.onload = function () {
         if (my !== turn) return;
-        face.src = img.src; face.alt = 'Аромат дня: ' + names[n];
+        face.src = img.src; face.alt = 'Аромат дня: ' + names[n - 1];
+        remember(n);
         setTimeout(function () {
           if (my !== turn) return;
-          c.classList.add('flip'); c.setAttribute('aria-label', 'Ваш аромат дня: ' + names[n]);
-          say.textContent = 'Ваш аромат дня: ' + names[n]; btns.hidden = false;
+          c.classList.add('flip'); c.setAttribute('aria-label', 'Ваш аромат дня: ' + names[n - 1]);
+          say.textContent = 'Ваш аромат дня: ' + names[n - 1]; btns.hidden = false; refresh();
         }, 350);
       };
       img.onerror = function () { if (my !== turn) return; reset(); say.textContent = 'Карта не загрузилась. Проверьте интернет и попробуйте ещё раз.'; };
-      img.src = 'karty/' + ('0' + (n + 1)).slice(-2) + '.webp';
+      img.src = 'karty/' + ('0' + n).slice(-2) + '.webp';
     });
   });
   function reset() {
     turn++; table.classList.remove('open'); btns.hidden = true; say.textContent = '';
     cards.forEach(function (c, k) { c.classList.remove('on', 'flip'); c.setAttribute('aria-label', 'Закрытая карта ' + (k + 1)); });
+    if (refresh()) { say.textContent = 'Ваши ароматы дня: ' + drawn().map(function (n) { return names[n - 1]; }).join(' и '); btns.hidden = false; }
   }
-  document.getElementById('amore').addEventListener('click', function () { reset(); cards[0].focus({ preventScroll: true }); table.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+  more.addEventListener('click', function () { reset(); cards[0].focus({ preventScroll: true }); table.scrollIntoView({ block: 'center', behavior: 'smooth' }); });
+  // Страница осталась открытой до следующего дня: колода снова закрыта
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && shownDay !== today()) { shownDay = today(); reset(); } });
+  reset();
 })();
 </script>
 
