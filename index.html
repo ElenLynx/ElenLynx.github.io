@@ -529,7 +529,9 @@
   .menu a { display: block; padding: 11px 2px; font-size: 16px; color: var(--ink, #4A3428); text-decoration: none; }
   .menu a:hover { text-decoration: underline; text-underline-offset: 5px; }
   html { scroll-padding-top: 58px; }
-  @media (max-width: 760px) { .menu { position: static; } .menu ul { gap: 0 20px; } .menu a { font-size: 15px; padding: 9px 2px; } html { scroll-padding-top: 0; } }
+  @media (max-width: 760px) { /* на телефоне меню закреплено одной узкой строкой; если не помещается, листается пальцем вбок */
+    .menu ul { flex-wrap: nowrap; justify-content: space-between; gap: 0 8px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; } .menu ul::-webkit-scrollbar { display: none; }
+    .menu li { flex: none; } .menu a { font-size: min(14px, 3.4vw); line-height: 20px; padding: 8px 0; white-space: nowrap; } .menu .dn { display: none; } html { scroll-padding-top: 37px; } }
   .zapis { position: fixed; right: 22px; bottom: 22px; z-index: 6; box-shadow: 0 6px 22px rgba(50,36,28,.32); transition: opacity .3s, transform .3s, visibility .3s; }
   .zapis.off { opacity: 0; transform: translateY(16px); visibility: hidden; }
   @media (max-width: 760px) { .zapis { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); } footer { padding-bottom: 90px; } }
@@ -564,7 +566,7 @@
   <li><a href="#about">Обо мне</a></li>
   <li><a href="#services">Услуги</a></li>
   <li><a href="#reviews">Отзывы</a></li>
-  <li><a href="#aromat-dnya">Аромат дня</a></li>
+  <li><a href="#aromat-dnya">Аромат<span class="dn"> дня</span></a></li>
   <li><a href="#prices">Цены</a></li>
   <li><a href="#faq">Вопросы</a></li>
   <li><a href="anketa.html">Анкета</a></li>
