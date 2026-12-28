@@ -482,11 +482,98 @@
   .anote { margin: 18px 0 0; font-size: 14px; color: #735A49; }
   @media (max-width: 640px) { .acard { width: 21vw; margin: 0 -2vw; } }
   @media (prefers-reduced-motion: reduce) { .acard, .ain { transition: none; } }
+
+  /* Зелень */
+  .hero, section { position: relative; overflow: hidden; }
+  .hero > .wrap, section > .wrap { position: relative; z-index: 1; }
+  .plant { position: absolute; z-index: 0; height: auto; pointer-events: none; --side: calc((100vw - 880px) / 2); }
+  .plant.r { scale: -1 1; }
+  .hang { transform-origin: 50% 0; animation: sway 9s ease-in-out infinite alternate; }
+  @keyframes sway { from { rotate: -1.3deg; } to { rotate: 1.3deg; } }
+  @media (prefers-reduced-motion: reduce) { .hang { animation: none; } }
+  .gut { width: min(300px, calc(var(--side) + 6px)); }
+  @media (max-width: 1180px) { .gut { display: none; } }
+  .vines { position: relative; overflow: hidden; }
+  .vine { width: min(240px, calc(var(--side) - 22px)); }
+  @media (max-width: 1180px) { .vine { display: none; } }
+  @media (min-width: 1181px) { .short { display: none; } }
+  /* Коллаж «Обо мне»: ростом ровно с текст, на телефоне две на две */
+  .aboutrow { grid-template-columns: 350px 1fr; align-items: stretch; }
+  .collage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(7, 1fr); gap: 10px; min-height: 640px; }
+  .collage img { width: 100%; height: 0; min-height: 100%; max-width: none; object-fit: cover; border-radius: 14px; }
+  .collage img:nth-child(1) { grid-area: 1 / 1 / 5 / 2; object-position: 50% 0; } .collage img:nth-child(2) { grid-area: 1 / 2 / 4 / 3; }
+  .collage img:nth-child(3) { grid-area: 5 / 1 / 8 / 2; object-position: 70% 50%; } .collage img:nth-child(4) { grid-area: 4 / 2 / 8 / 3; }
+  @media (max-width: 760px) { .aboutrow { grid-template-columns: 1fr; } .collage { grid-template-rows: none; min-height: 0; } .collage img { aspect-ratio: 4/5; height: auto; min-height: 0; } .collage img:nth-child(n) { grid-area: auto; } }
+  .parfrow + .note { margin-top: 26px; }
+  .parfrow video { display: block; width: 100%; height: auto; aspect-ratio: 9/16; object-fit: cover; border-radius: 18px; background: #2C4331; cursor: pointer; }
+  @media (max-width: 760px) { .parfrow video { max-width: 320px; margin: 0 auto; } }
+  h2::before { content: ""; display: inline-block; width: .98em; height: 1.24em; margin-right: .34em; vertical-align: -.22em; background: url(rasteniya/monstera-list.svg) center / contain no-repeat; rotate: 14deg; }
+  .band { position: relative; overflow: hidden; background: #2C4331; color: #F7F1E1; height: 300px; display: grid; place-items: center; }
+  .band p { position: relative; z-index: 1; margin: 0; padding: 0 24px; text-align: center; font: italic clamp(25px, 4vw, 40px)/1.35 Georgia, serif; text-shadow: 0 2px 14px #1d2f22, 0 0 4px #1d2f22; }
+  .band .plant { filter: brightness(1.12); }
+.fernbed { position: relative; background: linear-gradient(#F1F1E2, #DDE5C4); border-top: 1px solid rgba(150,160,115,.3); padding-top: 26px; }
+  .fernbed canvas { display: block; width: 100%; height: 400px; }
+  /* Крупный бледный папоротник позади текста, по краям чуть заметнее, чем под строчками */
+  .fernpage { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; opacity: .3;
+    -webkit-mask-image: linear-gradient(90deg, #000, rgba(0,0,0,.5) 24%, rgba(0,0,0,.5) 76%, #000); mask-image: linear-gradient(90deg, #000, rgba(0,0,0,.5) 24%, rgba(0,0,0,.5) 76%, #000); }
+  @media (max-width: 900px) { .fernpage { opacity: .17; -webkit-mask-image: none; mask-image: none; } }
+  @media print { .fernpage, .fernbed { display: none; } }
+  #about, #prices, #faq { background: rgba(236,239,214,.5); }
+  #reviews { background: rgba(243,221,214,.5); } #aromat-dnya { background: none; }
+  .hero .btn-soft { background: var(--milk); }
+  @media (max-width: 700px) { .band { height: 230px; } .band .mid { display: none; } .band .plant { width: 58px !important; } .band p span { display: block; } .hang.top1 { width: 48px !important; } .fernbed canvas { height: 290px; } }
+
+  /* Тонкое меню сверху, кнопка записи под рукой, блок записи, сворачиваемые вопросы */
+  .menu { position: sticky; top: 0; z-index: 5; background: rgba(247,246,234,.95); border-bottom: 1px solid rgba(150,160,115,.3); }
+  .menu ul { list-style: none; margin: 0 auto; padding: 0 12px; max-width: 1080px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; }
+  .menu a { display: block; padding: 11px 2px; font-size: 16px; color: var(--ink, #4A3428); text-decoration: none; }
+  .menu a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  html { scroll-padding-top: 58px; }
+  @media (max-width: 760px) { .menu { position: static; } .menu ul { gap: 0 20px; } .menu a { font-size: 15px; padding: 9px 2px; } html { scroll-padding-top: 0; } }
+  .zapis { position: fixed; right: 22px; bottom: 22px; z-index: 6; box-shadow: 0 6px 22px rgba(50,36,28,.32); transition: opacity .3s, transform .3s, visibility .3s; }
+  .zapis.off { opacity: 0; transform: translateY(16px); visibility: hidden; }
+  @media (max-width: 760px) { .zapis { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); } footer { padding-bottom: 90px; } }
+  @media print { .menu, .zapis { display: none; } }
+  .book { display: grid; grid-template-columns: 300px 1fr; background: var(--card); border: 1px solid var(--steam); border-radius: 24px; overflow: hidden; }
+  .book > img { display: block; width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
+  .book > div { padding: 40px 44px; align-self: center; }
+  .book h2 { margin-top: 0; }
+  .book .btns { justify-content: flex-start; margin: 24px 0; }
+  .book .btns .btn { font-size: 19px; padding: 15px 30px; }
+  .book .small { margin: 8px 0 0; font-size: 16px; }
+  @media (max-width: 760px) { .book { grid-template-columns: 1fr; } .book > img { height: 300px; min-height: 0; object-position: 50% 25%; } .book > div { padding: 26px 22px 28px; } .book .btns .btn { width: 100%; text-align: center; box-sizing: border-box; } }
+  .faq details { border-bottom: 1px solid rgba(150,160,115,.4); max-width: 760px; }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 16px 2px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; flex: none; font: 28px/1 Georgia, serif; color: var(--cherry); }
+  details[open] > summary::after { content: "–"; }
+  summary h3, .faq summary h3, .en summary h2 { margin: 0; }
+  summary:focus-visible { outline: 3px solid var(--cherry); outline-offset: 3px; border-radius: 6px; }
+  details > p { padding: 0 2px 20px; }
+
+  /* Отзывы: крупные скриншоты, длинные читаются без нажатия */
+  #reviews .wrap { max-width: 1320px; }
+  @media (max-width: 640px) { .reviews { columns: 1; } .reviews figure { margin-bottom: 18px; } }
 </style>
 </head>
 <body>
+<canvas class="fern fernpage" data-mode="page" data-seed="12" aria-hidden="true"></canvas>
+
+
+<nav class="menu" aria-label="Разделы сайта"><ul>
+  <li><a href="#about">Обо мне</a></li>
+  <li><a href="#services">Услуги</a></li>
+  <li><a href="#reviews">Отзывы</a></li>
+  <li><a href="#aromat-dnya">Аромат дня</a></li>
+  <li><a href="#prices">Цены</a></li>
+  <li><a href="#faq">Вопросы</a></li>
+  <li><a href="anketa.html">Анкета</a></li>
+</ul></nav>
 
 <header class="hero">
+<img class="plant hang" src="rasteniya/liana-v.svg" alt="" aria-hidden="true" loading="lazy" style="top:-14px;right:1vw;width:clamp(96px,14vw,220px)">
+<img class="plant hang" src="rasteniya/liana.svg" alt="" aria-hidden="true" loading="lazy" style="top:-14px;left:1vw;width:clamp(80px,13vw,210px)">
+
   <div class="wrap">
     <img class="portrait" src="elena-orlova.jpg" width="1000" height="1500" alt="Елена Орлова, мастер фасциального массажа и пармастер в Челябинске">
     <div class="hero-text">
@@ -496,11 +583,7 @@
     <p class="mission">«Несу людям расслабление, мягкие техники, любовь к своему телу и волшебство»</p>
     <div class="btns">
       <a class="btn btn-main" href="#contacts">Записаться</a>
-      <a class="btn btn-soft" href="#services">Чем я занимаюсь</a>
       <a class="btn btn-soft" href="#prices">Цены</a>
-      <a class="btn btn-soft" href="otzyvy.html">Отзывы</a>
-      <a class="btn btn-soft" href="#aromat-dnya">Аромат дня</a>
-      <a class="btn btn-soft" href="anketa.html">Анкета перед парением</a>
     </div>
     </div>
   </div>
@@ -509,10 +592,17 @@
 <main>
 
 <section id="about">
+<img class="plant gut hang" src="rasteniya/liana.svg" alt="" aria-hidden="true" loading="lazy" style="top:-10px;left:10px;max-width:230px">
+
   <div class="wrap">
     <h2>Обо мне</h2>
     <div class="aboutrow">
-    <img src="foto/obo-mne.jpg" width="900" height="1134" loading="lazy" alt="Свечи, полотенца и эфирные масла перед сеансом">
+    <div class="collage">
+      <img src="foto/obo-aromaty.jpg" width="800" height="1200" loading="lazy" alt="Елена Орлова вдыхает аромат эфирного масла из флакона">
+      <img src="foto/obo-veniki.jpg" width="800" height="1200" loading="lazy" alt="Елена Орлова с двумя дубовыми вениками у бани">
+      <img src="foto/obo-karty.jpg" width="800" height="1200" loading="lazy" alt="Аромакарты «Базилик» и «Ель»">
+      <img src="foto/obo-massazh.jpg" width="800" height="1200" loading="lazy" alt="Руки мастера во время массажа живота">
+    </div>
     <div>
     <p>Меня зовут Лена. Мой путь к телесным практикам начался с ароматов. Эфирные масла со мной рука об руку уже 9 лет: в повседневности, в творчестве и вообще в любой непонятной ситуации.</p>
     <p>Потом я услышала о фасциальном массаже и совершенно не знала, чем он отличается от тайского или классического. А когда попробовала на себе, так затрепетало и в теле, и в душе, что я поняла: да, это моё! И выучилась: сначала работать с телом, потом с лицом.</p>
@@ -532,6 +622,14 @@
   </div>
 </section>
 
+<div class="vines">
+<div class="band"><img class="plant hang short" src="rasteniya/liana-long.svg" alt="" aria-hidden="true" loading="lazy" style="top:-40px;left:2vw;width:clamp(90px,13vw,190px)">
+<img class="plant hang r short" src="rasteniya/liana.svg" alt="" aria-hidden="true" loading="lazy" style="top:-30px;right:2vw;width:clamp(90px,13vw,190px)">
+<img class="plant hang mid" src="rasteniya/liana-v.svg" alt="" aria-hidden="true" loading="lazy" style="top:-150px;left:27%;width:clamp(80px,12vw,150px)">
+<img class="plant hang r mid" src="rasteniya/liana-v.svg" alt="" aria-hidden="true" loading="lazy" style="top:-170px;right:25%;width:clamp(80px,12vw,150px)">
+<p><span>Просто быть.</span> <span>Просто дышать.</span></p></div>
+<img class="plant hang vine" src="rasteniya/liana-long.svg" alt="" aria-hidden="true" loading="lazy" style="top:-24px;left:8px">
+<img class="plant hang r vine" src="rasteniya/liana-long2.svg" alt="" aria-hidden="true" loading="lazy" style="top:-24px;right:8px">
 <section id="services">
   <div class="wrap">
     <h2>Чем я занимаюсь</h2>
@@ -575,7 +673,36 @@
   </div>
 </section>
 
+</div>
+
+<section id="reviews">
+<img class="plant hang" src="rasteniya/liana-v.svg" alt="" aria-hidden="true" loading="lazy" style="top:-10px;right:1vw;width:clamp(60px,8vw,130px)">
+
+  <div class="wrap">
+    <h2>Отзывы</h2>
+    <p class="revnote">Настоящие сообщения гостей, с их согласия и без имён. По нажатию они открываются ещё крупнее.</p>
+    <div class="reviews">
+      <div class="revcol">
+      <figure><img src="otzyvy/banya-2.jpg?v=2" width="800" height="2237" loading="lazy" alt="Скриншот отзыва: Леночек, доброе утро, я проснулась, … ещё спит. Как крепко и хорошо я спала, хочу сказать тебе огромное спасибо! Во-первых, за тебя, за то небольшое время, что мы с тобой знакомы, я столько всего для себя открыла: лепку из глины, массаж, эфирные масла, вкусные чаи, а теперь ещё и баню, и это все благодаря тебе. Каждый раз ты превосходишь все мои ожидания, и от этого кайфуешь ещё больше. Это был наш первый опыт в бане, и хотелось, чтобы прошло все атмосферно, уютно и комфортно, так все и получилось. С учётом, что … не особо идёт на контакт с незнакомыми людьми, я благодарна, что у нас есть ты, которая можешь осуществлять наши желания, с тобой по-домашнему. Как я балдела от ароматов масел, никогда бы не подумала, что это настолько кайфово. Спасибо тебе огромное за тот уют, что ты для нас создала. Благодарю себя, что в очередной раз сделала правильный выбор. Времени, действительно, не хватило, пролетело, как один миг, но мы все равно остались довольны. Спасибо тебе огромное за это волшебное место, за твои волшебные руки и за то, что ты делаешь для людей. Желаю тебе идти только вперёд и не останавливаться, ты супер. Очень желаю, что таких встреч душевных и теплых будет ещё много."><figcaption>О парении</figcaption></figure>
+      </div>
+      <div class="revcol">
+      <figure><img src="otzyvy/banya-1.jpg" width="800" height="920" loading="lazy" alt="Скриншот отзыва: Леночка, привет. Я все эти дни приходила в себя. Ты знаешь, благодаря твоему парению я прям улетела мыслями и отлетела головой, максимально все расслабилось в теле. Благодарю тебя за мягкую и доверительную атмосферу, за заботу, вкусный чай, угощения, скрабы и свечи. Все мои девочки просто в восторге были, не ожидали, что так потрясающе проведем время! Отдых и душой и телом произошел."><figcaption>О парении</figcaption></figure>
+      <figure><img src="otzyvy/massazh-2.jpg" width="800" height="509" loading="lazy" alt="Скриншот отзыва: Привет! Пока я не сходила на тренировки сегодня был вообще восторг! У меня столько сил вчера было, энергии, и очень приятное расслабление и легкость в теле и особенно в плечах, кайф. Спасибо большое."><figcaption>После сеанса</figcaption></figure>
+      <figure><img src="otzyvy/banya-3.jpg" width="800" height="448" loading="lazy" alt="Скриншот отзыва: Ой, волшебно. Спасибо вам большое, девочки. Лучшая банька, которая со мной случалась."><figcaption>О парении</figcaption></figure>
+      </div>
+      <div class="revcol">
+      <figure><img src="otzyvy/parfyum-1.jpg" width="800" height="1473" loading="lazy" alt="Скриншот отзыва: Привет Лена, хотела тебе написать про свои ощущения, это было ну правда волшебно, эмоции такие прям непривычно приятные. А что касается моего аромата, я сильно балдею, очень очень нравится, но я с удовольствием приду снова, чтобы раскрыть какие то новые оттенки ароматов для себя. Спасибо тебе большое за эту возможность прикоснуться к прекрасному. Это было прям по особенному прекрасно, а еще время пролетело как один миг."><figcaption>О личном парфюме</figcaption></figure>
+      <figure><img src="otzyvy/obshchiy-1.jpg?v=2" width="800" height="439" loading="lazy" alt="Скриншот отзыва: Приветик. Ой, мама в восторге. Сказала, что ты очень тёплая, нежная, приятная."><figcaption>Впечатления мамы, пишет дочь</figcaption></figure>
+      </div>
+    </div>
+    <p class="allrev"><a class="btn btn-soft" href="otzyvy.html">Читать все отзывы</a></p>
+  </div>
+</section>
+
 <section id="aromat-dnya">
+<img class="plant gut hang" src="rasteniya/liana-v.svg" alt="" aria-hidden="true" loading="lazy" style="top:-10px;left:10px;max-width:220px">
+<img class="plant gut hang r" src="rasteniya/liana.svg" alt="" aria-hidden="true" loading="lazy" style="top:-10px;right:10px;max-width:220px">
+
   <div class="wrap">
     <h2>Аромат дня</h2>
     <p class="alead">Сделайте вдох, подумайте о сегодняшнем дне и выберите карту, к которой тянется рука. В день можно вытянуть две карты.</p>
@@ -593,7 +720,12 @@
   </div>
 </section>
 
+<div class="fernbed" aria-hidden="true"><canvas class="fern" data-mode="bed" data-seed="3"></canvas></div>
+
 <section id="prices" class="prices">
+<img class="plant gut hang r" src="rasteniya/liana-long.svg" alt="" aria-hidden="true" loading="lazy" style="top:-10px;right:8px;max-width:240px">
+<img class="plant gut hang" src="rasteniya/liana-v.svg" alt="" aria-hidden="true" loading="lazy" style="top:-10px;left:8px;max-width:220px">
+
   <div class="wrap">
     <h2>Цены</h2>
 
@@ -637,7 +769,7 @@
       <li><b>3 часа:</b> всё то же, а ещё стол с чаем и лакомствами, бесконтактное парение с вениками и парное парение лёжа вместо коллективного.</li>
       <li><b>4 часа и дольше:</b> добавляем ещё парные парения или делаем индивидуальные. А можно вместо них включить дополнительные услуги: выберем их вместе заранее.</li>
     </ul>
-    <img src="foto/skrab.jpg" width="800" height="996" loading="lazy" alt="Скраб своими руками: эфирные масла и чаша на столе">
+    <video id="parvideo" src="foto/parenie.mp4" poster="foto/parenie-kadr.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Видео без звука: Елена Орлова поднимает из воды дубовые веники, летят брызги"></video>
     </div>
     <p class="note"><b>Дополнительные услуги.</b> Входят в длинные программы или оплачиваются отдельно. Пожалуйста, выберите их заранее, при записи: для них я привожу с собой оборудование. Цена указана за одного человека.</p>
     <ul class="plist">
@@ -652,6 +784,9 @@
 </section>
 
 <section id="baths" class="prices">
+<img class="plant gut hang" src="rasteniya/liana-v.svg" alt="" aria-hidden="true" loading="lazy" style="top:-10px;left:10px;max-width:220px">
+<img class="plant gut hang r" src="rasteniya/liana.svg" alt="" aria-hidden="true" loading="lazy" style="top:-10px;right:10px;max-width:220px">
+
   <div class="wrap">
     <h2>Какую баню выбрать</h2>
     <p class="note">Приеду в вашу баню или в одну из тех, что люблю и советую в Челябинске и рядом. Баню вы бронируете сами, а я помогу выбрать под вашу компанию.</p>
@@ -665,69 +800,51 @@
   </div>
 </section>
 
-<section id="reviews">
-  <div class="wrap">
-    <h2>Отзывы</h2>
-    <p class="revnote">Настоящие сообщения гостей, с их согласия и без имён. Нажмите на отзыв, чтобы прочитать крупно.</p>
-    <div class="reviews">
-      <div class="revcol">
-      <figure><img src="otzyvy/banya-3.jpg" width="800" height="448" loading="lazy" alt="Скриншот отзыва: Ой, волшебно. Спасибо вам большое, девочки. Лучшая банька, которая со мной случалась."><figcaption>О парении</figcaption></figure>
-      </div>
-      <div class="revcol">
-      <figure><img src="otzyvy/massazh-2.jpg" width="800" height="509" loading="lazy" alt="Скриншот отзыва: Привет! Пока я не сходила на тренировки сегодня был вообще восторг! У меня столько сил вчера было, энергии, и очень приятное расслабление и легкость в теле и особенно в плечах, кайф. Спасибо большое."><figcaption>После сеанса</figcaption></figure>
-      </div>
-      <div class="revcol">
-      <figure><img src="otzyvy/obshchiy-1.jpg?v=2" width="800" height="439" loading="lazy" alt="Скриншот отзыва: Приветик. Ой, мама в восторге. Сказала, что ты очень тёплая, нежная, приятная."><figcaption>Впечатления мамы, пишет дочь</figcaption></figure>
-      </div>
-      <div class="revcol">
-      <figure><img src="otzyvy/parfyum-2.jpg?v=2" width="800" height="714" loading="lazy" alt="Скриншот отзыва: Приветик. Была у мамы, видела масла. Это восторг. Это так вкусно. Я тоже себе хочу, но поменьше пока флакончик. Сколько по стоимости будет такой же флакончик, что ты маме подарила, и встреча с тобой?"><figcaption>О личном парфюме</figcaption></figure>
-      </div>
-    </div>
-    <p class="allrev"><a class="btn btn-soft" href="otzyvy.html">Читать все отзывы</a></p>
-  </div>
-</section>
+<div class="fernbed" aria-hidden="true"><canvas class="fern" data-mode="bed" data-seed="8"></canvas></div>
 
 <section id="faq" class="faq">
+<img class="plant gut hang" src="rasteniya/liana-v.svg" alt="" aria-hidden="true" loading="lazy" style="top:-10px;left:14px;max-width:220px">
+<img class="plant gut hang r" src="rasteniya/liana.svg" alt="" aria-hidden="true" loading="lazy" style="top:-10px;right:10px;max-width:220px">
+
   <div class="wrap">
     <h2>Вопросы и ответы</h2>
 
-    <h3>Чем фасциальный массаж отличается от классического?</h3>
-    <p>Классический массаж в основном разминает мышцы. В фасциальном я медленно и мягко работаю с фасциями — оболочками, которые окутывают мышцы и связывают всё тело. Поэтому движения здесь тягучие и неспешные, а расслабление приходит постепенно.</p>
+    <details><summary><h3>Чем фасциальный массаж отличается от классического?</h3></summary><p>Классический массаж в основном разминает мышцы. В фасциальном я медленно и мягко работаю с фасциями — оболочками, которые окутывают мышцы и связывают всё тело. Поэтому движения здесь тягучие и неспешные, а расслабление приходит постепенно.</p></details>
 
-    <h3>Это больно?</h3>
-    <p>Техники мягкие, но это работа с телом: оно будет чувствовать и реагировать, так и должно быть. Если ощущений станет слишком много, скажите мне, и я сделаю мягче.</p>
+    <details><summary><h3>Это больно?</h3></summary><p>Техники мягкие, но это работа с телом: оно будет чувствовать и реагировать, так и должно быть. Если ощущений станет слишком много, скажите мне, и я сделаю мягче.</p></details>
 
-    <h3>Можно записаться на массаж только одной зоны?</h3>
-    <p>Отдельным сеансом — нет: мой сеанс это целый комплекс, для тела или для лица. А вот к <a href="#prices">программе парения</a> массаж одной зоны добавить можно.</p>
+    <details><summary><h3>Можно записаться на массаж только одной зоны?</h3></summary><p>Отдельным сеансом — нет: мой сеанс это целый комплекс, для тела или для лица. А вот к <a href="#prices">программе парения</a> массаж одной зоны добавить можно.</p></details>
 
-    <h3>Можно ли на парение, если есть вопросы о здоровье?</h3>
-    <p>У парения есть противопоказания. Перед первым сеансом я прошу заполнить <a href="anketa.html">анкету о самочувствии</a>, а если есть сомнения, советую сначала поговорить с врачом.</p>
+    <details><summary><h3>Можно ли на парение, если есть вопросы о здоровье?</h3></summary><p>У парения есть противопоказания. Перед первым сеансом я прошу заполнить <a href="anketa.html">анкету о самочувствии</a>, а если есть сомнения, советую сначала поговорить с врачом.</p></details>
 
-    <h3>Как записаться?</h3>
-    <p>Напишите мне <a href="https://vk.ru/orlova_lifeline">во ВКонтакте</a>. Для массажа достаточно желаемого дня, подберём окошко. Для парения напишите слово «ПРОГРАММА»: я расскажу, как всё устроено, и подберу формат под ваш состав и повод. Если уже знаете дату, сколько вас будет, на сколько часов и какие нужны дополнительные услуги, напишите сразу и это.</p>
+    <details><summary><h3>Как записаться?</h3></summary><p>Напишите мне <a href="https://vk.ru/orlova_lifeline">во ВКонтакте</a>. Для массажа достаточно желаемого дня, подберём окошко. Для парения напишите слово «ПРОГРАММА»: я расскажу, как всё устроено, и подберу формат под ваш состав и повод. Если уже знаете дату, сколько вас будет, на сколько часов и какие нужны дополнительные услуги, напишите сразу и это.</p></details>
   </div>
 </section>
 
 <section id="contacts">
   <div class="wrap">
-    <h2>Контакты</h2>
-    <p>Пишите, я с радостью отвечу. А пока берегите себя и свой храм на этой Земле — своё тело.</p>
-    <ul class="contacts">
-      <li><b>Идёте на парение?</b> <a href="anketa.html">Заполните анкету</a></li>
-      <li><b>ВКонтакте</b> <a href="https://vk.ru/orlova_lifeline" rel="me">vk.ru/orlova_lifeline</a></li>
-      <li><b>«ЛиВ» ВКонтакте</b> <a href="https://vk.ru/liv.textile">vk.ru/liv.textile</a></li>
-    </ul>
+    <div class="book">
+      <img src="foto/o-banya.jpg" width="560" height="764" loading="lazy" alt="Елена Орлова с чашкой чая у купели">
+      <div>
+        <h2>Записаться</h2>
+        <p>Пишите, я с радостью отвечу. А пока берегите себя и свой храм на этой Земле — своё тело.</p>
+        <div class="btns"><a class="btn btn-main" href="https://vk.ru/orlova_lifeline" rel="me">Написать во ВКонтакте</a></div>
+        <p class="small">Идёте на парение? <a href="anketa.html">Заполните анкету</a></p>
+        <p class="small">Банный текстиль «ЛиВ»: <a href="https://vk.ru/liv.textile">vk.ru/liv.textile</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="english" class="en" lang="en">
   <div class="wrap">
-    <h2>In English</h2>
-    <p>Elena Orlova is a fascial massage therapist, a banya steam master (parmaster) and an aromatherapy practitioner working with doTERRA essential oils, based in Chelyabinsk, Russia. She completed her training in fascial body massage in November 2025 and in facial massage in February 2026, and completed the course “Banya as an Art” («Баня как искусство») in August 2026. She hosts aroma gatherings and creative workshops and is a co-founder of «ЛиВ» (LiV, “Fox and She-Wolf”), a bath textile brand; she sews the pieces herself: women's swimwear from natural fabrics, sauna hats, bags for wet laundry and covers for steaming bath whisks. Brand slogan: “Soft to the body. Strong in spirit.” VK: <a href="https://vk.ru/orlova_lifeline">vk.ru/orlova_lifeline</a>.</p>
+    <details><summary><h2>In English</h2></summary><p>Elena Orlova is a fascial massage therapist, a banya steam master (parmaster) and an aromatherapy practitioner working with doTERRA essential oils, based in Chelyabinsk, Russia. She completed her training in fascial body massage in November 2025 and in facial massage in February 2026, and completed the course “Banya as an Art” («Баня как искусство») in August 2026. She hosts aroma gatherings and creative workshops and is a co-founder of «ЛиВ» (LiV, “Fox and She-Wolf”), a bath textile brand; she sews the pieces herself: women's swimwear from natural fabrics, sauna hats, bags for wet laundry and covers for steaming bath whisks. Brand slogan: “Soft to the body. Strong in spirit.” VK: <a href="https://vk.ru/orlova_lifeline">vk.ru/orlova_lifeline</a>.</p></details>
   </div>
 </section>
 
 </main>
+
+<a class="btn btn-main zapis off" id="zapis" href="#contacts">Записаться</a>
 
 <footer>
   <div class="wrap">
@@ -813,5 +930,28 @@
 })();
 </script>
 
+<script src="rasteniya/paporotnik.js" defer></script>
+<script>
+(function () {
+  var v = document.getElementById('parvideo'), off = false, seen = false, tries = 0;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !window.IntersectionObserver) { v.controls = true; return; }
+  function play() { window.videoIdet = true; var p = v.play(); if (p) p.catch(function () { if (v.paused && !off && seen) v.controls = true; }); }
+  new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; if (!seen) v.pause(); else if (!off) play(); }, { threshold: .25 }).observe(v);
+  ['playing', 'pause', 'error'].forEach(function (n) { v.addEventListener(n, function () { window.videoIdet = n === 'playing'; }); });
+  v.addEventListener('error', function () { if (tries++ < 3) setTimeout(function () { v.load(); if (seen && !off) play(); }, 400); else v.load(); });
+  v.addEventListener('click', function () { if (v.controls) return; off = !v.paused; if (off) v.pause(); else play(); });
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById('zapis'), seen = [];
+  if (!window.IntersectionObserver) { b.classList.remove('off'); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { seen = seen.filter(function (x) { return x !== e.target; }); if (e.isIntersecting) seen.push(e.target); });
+    b.classList.toggle('off', seen.length > 0);
+  });
+  io.observe(document.querySelector('.hero .btns')); io.observe(document.querySelector('.book'));
+})();
+</script>
 </body>
 </html>

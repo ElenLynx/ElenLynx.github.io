@@ -147,9 +147,84 @@
   section > .wrap > p.allrev { max-width: none; margin: 4px 0 0; text-align: center; }
   #reviews { min-height: 70vh; border-top: 0; padding-top: 34px; }
   body { background: #F7E9E3; }
+
+  /* Зелень */
+  .hero, section { position: relative; overflow: hidden; }
+  .hero > .wrap, section > .wrap { position: relative; z-index: 1; }
+  .plant { position: absolute; z-index: 0; height: auto; pointer-events: none; --side: calc((100vw - 880px) / 2); }
+  .plant.r { scale: -1 1; }
+  .hang { transform-origin: 50% 0; animation: sway 9s ease-in-out infinite alternate; }
+  @keyframes sway { from { rotate: -1.3deg; } to { rotate: 1.3deg; } }
+  @media (prefers-reduced-motion: reduce) { .hang { animation: none; } }
+  .gut { width: min(300px, calc(var(--side) + 6px)); }
+  @media (max-width: 1180px) { .gut { display: none; } }
+  .vines { position: relative; overflow: hidden; }
+  .vine { width: min(240px, calc(var(--side) - 22px)); }
+  @media (max-width: 1180px) { .vine { display: none; } }
+  @media (min-width: 1181px) { .short { display: none; } }
+  /* Коллаж «Обо мне»: ростом ровно с текст, на телефоне две на две */
+  .aboutrow { grid-template-columns: 350px 1fr; align-items: stretch; }
+  .collage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(7, 1fr); gap: 10px; min-height: 640px; }
+  .collage img { width: 100%; height: 0; min-height: 100%; max-width: none; object-fit: cover; border-radius: 14px; }
+  .collage img:nth-child(1) { grid-area: 1 / 1 / 5 / 2; object-position: 50% 0; } .collage img:nth-child(2) { grid-area: 1 / 2 / 4 / 3; }
+  .collage img:nth-child(3) { grid-area: 5 / 1 / 8 / 2; object-position: 70% 50%; } .collage img:nth-child(4) { grid-area: 4 / 2 / 8 / 3; }
+  @media (max-width: 760px) { .aboutrow { grid-template-columns: 1fr; } .collage { grid-template-rows: none; min-height: 0; } .collage img { aspect-ratio: 4/5; height: auto; min-height: 0; } .collage img:nth-child(n) { grid-area: auto; } }
+  .parfrow + .note { margin-top: 26px; }
+  .parfrow video { display: block; width: 100%; height: auto; aspect-ratio: 9/16; object-fit: cover; border-radius: 18px; background: #2C4331; cursor: pointer; }
+  @media (max-width: 760px) { .parfrow video { max-width: 320px; margin: 0 auto; } }
+  h2::before { content: ""; display: inline-block; width: .98em; height: 1.24em; margin-right: .34em; vertical-align: -.22em; background: url(rasteniya/monstera-list.svg) center / contain no-repeat; rotate: 14deg; }
+  .band { position: relative; overflow: hidden; background: #2C4331; color: #F7F1E1; height: 300px; display: grid; place-items: center; }
+  .band p { position: relative; z-index: 1; margin: 0; padding: 0 24px; text-align: center; font: italic clamp(25px, 4vw, 40px)/1.35 Georgia, serif; text-shadow: 0 2px 14px #1d2f22, 0 0 4px #1d2f22; }
+  .band .plant { filter: brightness(1.12); }
+.fernbed { position: relative; background: linear-gradient(#F1F1E2, #DDE5C4); border-top: 1px solid rgba(150,160,115,.3); padding-top: 26px; }
+  .fernbed canvas { display: block; width: 100%; height: 400px; }
+  /* Крупный бледный папоротник позади текста, по краям чуть заметнее, чем под строчками */
+  .fernpage { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; opacity: .3;
+    -webkit-mask-image: linear-gradient(90deg, #000, rgba(0,0,0,.5) 24%, rgba(0,0,0,.5) 76%, #000); mask-image: linear-gradient(90deg, #000, rgba(0,0,0,.5) 24%, rgba(0,0,0,.5) 76%, #000); }
+  @media (max-width: 900px) { .fernpage { opacity: .17; -webkit-mask-image: none; mask-image: none; } }
+  @media print { .fernpage, .fernbed { display: none; } }
+  #about, #prices, #faq { background: rgba(236,239,214,.5); }
+  #reviews { background: rgba(243,221,214,.5); } #aromat-dnya { background: none; }
+  .hero .btn-soft { background: var(--milk); }
+  @media (max-width: 700px) { .band { height: 230px; } .band .mid { display: none; } .band .plant { width: 58px !important; } .band p span { display: block; } .hang.top1 { width: 48px !important; } .fernbed canvas { height: 290px; } }
+
+  /* Тонкое меню сверху, кнопка записи под рукой, блок записи, сворачиваемые вопросы */
+  .menu { position: sticky; top: 0; z-index: 5; background: rgba(247,246,234,.95); border-bottom: 1px solid rgba(150,160,115,.3); }
+  .menu ul { list-style: none; margin: 0 auto; padding: 0 12px; max-width: 1080px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; }
+  .menu a { display: block; padding: 11px 2px; font-size: 16px; color: var(--ink, #4A3428); text-decoration: none; }
+  .menu a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  html { scroll-padding-top: 58px; }
+  @media (max-width: 760px) { .menu { position: static; } .menu ul { gap: 0 20px; } .menu a { font-size: 15px; padding: 9px 2px; } html { scroll-padding-top: 0; } }
+  .zapis { position: fixed; right: 22px; bottom: 22px; z-index: 6; box-shadow: 0 6px 22px rgba(50,36,28,.32); transition: opacity .3s, transform .3s, visibility .3s; }
+  .zapis.off { opacity: 0; transform: translateY(16px); visibility: hidden; }
+  @media (max-width: 760px) { .zapis { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); } footer { padding-bottom: 90px; } }
+  @media print { .menu, .zapis { display: none; } }
+  .book { display: grid; grid-template-columns: 300px 1fr; background: var(--card); border: 1px solid var(--steam); border-radius: 24px; overflow: hidden; }
+  .book > img { display: block; width: 100%; height: 100%; min-height: 380px; object-fit: cover; }
+  .book > div { padding: 40px 44px; align-self: center; }
+  .book h2 { margin-top: 0; }
+  .book .btns { justify-content: flex-start; margin: 24px 0; }
+  .book .btns .btn { font-size: 19px; padding: 15px 30px; }
+  .book .small { margin: 8px 0 0; font-size: 16px; }
+  @media (max-width: 760px) { .book { grid-template-columns: 1fr; } .book > img { height: 300px; min-height: 0; object-position: 50% 25%; } .book > div { padding: 26px 22px 28px; } .book .btns .btn { width: 100%; text-align: center; box-sizing: border-box; } }
+  .faq details { border-bottom: 1px solid rgba(150,160,115,.4); max-width: 760px; }
+  summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 16px 2px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; flex: none; font: 28px/1 Georgia, serif; color: var(--cherry); }
+  details[open] > summary::after { content: "–"; }
+  summary h3, .faq summary h3, .en summary h2 { margin: 0; }
+  summary:focus-visible { outline: 3px solid var(--cherry); outline-offset: 3px; border-radius: 6px; }
+  details > p { padding: 0 2px 20px; }
+
+  /* Отзывы: крупные скриншоты, длинные читаются без нажатия */
+  #reviews .wrap { max-width: 1320px; }
+  @media (max-width: 640px) { .reviews { columns: 1; } .reviews figure { margin-bottom: 18px; } }
+  .hang.top1 { top: -10px; right: 1vw; width: clamp(70px, 9vw, 150px); }
 </style>
 </head>
 <body>
+<canvas class="fern fernpage" data-mode="page" data-seed="12" aria-hidden="true"></canvas>
+
 
 <nav class="top">
   <a class="btn btn-soft" href="index.html">← На главную</a>
@@ -158,26 +233,26 @@
 
 <main>
 <section id="reviews">
+<img class="plant hang top1" src="rasteniya/liana-v.svg" alt="" aria-hidden="true" loading="lazy" style="">
+
   <div class="wrap">
     <h1>Отзывы</h1>
-    <p class="revnote">Настоящие сообщения гостей, с их согласия и без имён. Нажмите на отзыв, чтобы прочитать крупно.</p>
+    <p class="revnote">Настоящие сообщения гостей, с их согласия и без имён. По нажатию они открываются ещё крупнее.</p>
     <div class="reviews">
       <div class="revcol">
-      <figure><img src="otzyvy/banya-1.jpg" width="800" height="920" loading="lazy" alt="Скриншот отзыва: Леночка, привет. Я все эти дни приходила в себя. Ты знаешь, благодаря твоему парению я прям улетела мыслями и отлетела головой, максимально все расслабилось в теле. Благодарю тебя за мягкую и доверительную атмосферу, за заботу, вкусный чай, угощения, скрабы и свечи. Все мои девочки просто в восторге были, не ожидали, что так потрясающе проведем время! Отдых и душой и телом произошел."><figcaption>О парении</figcaption></figure>
-      <figure><img src="otzyvy/banya-2.jpg?v=2" width="800" height="2237" loading="lazy" alt="Скриншот отзыва: Леночек, доброе утро, я проснулась, … ещё спит. Как крепко и хорошо я спала, хочу сказать тебе огромное спасибо! Во-первых, за тебя, за то небольшое время, что мы с тобой знакомы, я столько всего для себя открыла: лепку из глины, массаж, эфирные масла, вкусные чаи, а теперь ещё и баню, и это все благодаря тебе. Каждый раз ты превосходишь все мои ожидания, и от этого кайфуешь ещё больше. Это был наш первый опыт в бане, и хотелось, чтобы прошло все атмосферно, уютно и комфортно, так все и получилось. С учётом, что … не особо идёт на контакт с незнакомыми людьми, я благодарна, что у нас есть ты, которая можешь осуществлять наши желания, с тобой по-домашнему. Как я балдела от ароматов масел, никогда бы не подумала, что это настолько кайфово. Спасибо тебе огромное за тот уют, что ты для нас создала. Благодарю себя, что в очередной раз сделала правильный выбор. Времени, действительно, не хватило, пролетело, как один миг, но мы все равно остались довольны. Спасибо тебе огромное за это волшебное место, за твои волшебные руки и за то, что ты делаешь для людей. Желаю тебе идти только вперёд и не останавливаться, ты супер. Очень желаю, что таких встреч душевных и теплых будет ещё много."><figcaption>О парении</figcaption></figure>
-      </div>
-      <div class="revcol">
       <figure><img src="otzyvy/massazh-1.jpg?v=2" width="800" height="3478" loading="lazy" alt="Скриншот отзыва: Когда начало дня особенно роскошно. Была в руках у шикарной Елены на массаже лица. У меня нет слов, как описать насколько её массаж великолепный. Обожаю. Делает королевский массаж. Девочки, мальчики, я такого никогда не ощущала. У неё особый вид массажа — фасциальный. Это глубокая мануальная техника, направленная на работу с фасциями (соединительнотканными оболочками мышц), а не просто с мышечными волокнами. Вначале делаются фотографии вашего тела. Лена анализирует, каким зонам нужно уделить больше внимания, где зажимы, перекосы. Вам может быть больно. Даже очень. Разрешается кричать. Только это ваша боль, которую нужно прожить, продышать и отпустить. На мой взгляд, так создаётся особая связь вас с вашим телом. Начинаешь лучше понимать, какая зона требует большего внимания. Я искренне рекомендую всем попробовать именно этот вид массажа. С Леной очень комфортно и приятно. Она использует качественные натуральные масла, которые создают эффект спа в пространстве. Это истинное наслаждение, когда уделяют внимания каждой клеточки твоего тела. Медленно, размерянно, с добрыми намерениями. Когда ты сам с большим трепетом и любовью проникаешься к своему телу. Начинаешь чувствовать его по новому. И, конечно, расслабляешься так хорошо, что ощущаешь себя лёгкой пушинкой, которой все по плечу."><figcaption>О массаже лица и тела</figcaption></figure>
-      </div>
-      <div class="revcol">
       <figure><img src="otzyvy/massazh-2.jpg" width="800" height="509" loading="lazy" alt="Скриншот отзыва: Привет! Пока я не сходила на тренировки сегодня был вообще восторг! У меня столько сил вчера было, энергии, и очень приятное расслабление и легкость в теле и особенно в плечах, кайф. Спасибо большое."><figcaption>После сеанса</figcaption></figure>
       <figure><img src="otzyvy/massazh-3.jpg?v=2" width="800" height="225" loading="lazy" alt="Скриншот отзыва: Спасибо, Лена! Приятный массаж, приятная ты."><figcaption>О массаже</figcaption></figure>
-      <figure><img src="otzyvy/parfyum-1.jpg" width="800" height="1473" loading="lazy" alt="Скриншот отзыва: Привет Лена, хотела тебе написать про свои ощущения, это было ну правда волшебно, эмоции такие прям непривычно приятные. А что касается моего аромата, я сильно балдею, очень очень нравится, но я с удовольствием приду снова, чтобы раскрыть какие то новые оттенки ароматов для себя. Спасибо тебе большое за эту возможность прикоснуться к прекрасному. Это было прям по особенному прекрасно, а еще время пролетело как один миг."><figcaption>О личном парфюме</figcaption></figure>
-      <figure><img src="otzyvy/parfyum-2.jpg?v=2" width="800" height="714" loading="lazy" alt="Скриншот отзыва: Приветик. Была у мамы, видела масла. Это восторг. Это так вкусно. Я тоже себе хочу, но поменьше пока флакончик. Сколько по стоимости будет такой же флакончик, что ты маме подарила, и встреча с тобой?"><figcaption>О личном парфюме</figcaption></figure>
       </div>
       <div class="revcol">
+      <figure><img src="otzyvy/banya-2.jpg?v=2" width="800" height="2237" loading="lazy" alt="Скриншот отзыва: Леночек, доброе утро, я проснулась, … ещё спит. Как крепко и хорошо я спала, хочу сказать тебе огромное спасибо! Во-первых, за тебя, за то небольшое время, что мы с тобой знакомы, я столько всего для себя открыла: лепку из глины, массаж, эфирные масла, вкусные чаи, а теперь ещё и баню, и это все благодаря тебе. Каждый раз ты превосходишь все мои ожидания, и от этого кайфуешь ещё больше. Это был наш первый опыт в бане, и хотелось, чтобы прошло все атмосферно, уютно и комфортно, так все и получилось. С учётом, что … не особо идёт на контакт с незнакомыми людьми, я благодарна, что у нас есть ты, которая можешь осуществлять наши желания, с тобой по-домашнему. Как я балдела от ароматов масел, никогда бы не подумала, что это настолько кайфово. Спасибо тебе огромное за тот уют, что ты для нас создала. Благодарю себя, что в очередной раз сделала правильный выбор. Времени, действительно, не хватило, пролетело, как один миг, но мы все равно остались довольны. Спасибо тебе огромное за это волшебное место, за твои волшебные руки и за то, что ты делаешь для людей. Желаю тебе идти только вперёд и не останавливаться, ты супер. Очень желаю, что таких встреч душевных и теплых будет ещё много."><figcaption>О парении</figcaption></figure>
+      <figure><img src="otzyvy/banya-1.jpg" width="800" height="920" loading="lazy" alt="Скриншот отзыва: Леночка, привет. Я все эти дни приходила в себя. Ты знаешь, благодаря твоему парению я прям улетела мыслями и отлетела головой, максимально все расслабилось в теле. Благодарю тебя за мягкую и доверительную атмосферу, за заботу, вкусный чай, угощения, скрабы и свечи. Все мои девочки просто в восторге были, не ожидали, что так потрясающе проведем время! Отдых и душой и телом произошел."><figcaption>О парении</figcaption></figure>
       <figure><img src="otzyvy/banya-3.jpg" width="800" height="448" loading="lazy" alt="Скриншот отзыва: Ой, волшебно. Спасибо вам большое, девочки. Лучшая банька, которая со мной случалась."><figcaption>О парении</figcaption></figure>
       <figure><img src="otzyvy/obshchiy-1.jpg?v=2" width="800" height="439" loading="lazy" alt="Скриншот отзыва: Приветик. Ой, мама в восторге. Сказала, что ты очень тёплая, нежная, приятная."><figcaption>Впечатления мамы, пишет дочь</figcaption></figure>
+      </div>
+      <div class="revcol">
+      <figure><img src="otzyvy/parfyum-1.jpg" width="800" height="1473" loading="lazy" alt="Скриншот отзыва: Привет Лена, хотела тебе написать про свои ощущения, это было ну правда волшебно, эмоции такие прям непривычно приятные. А что касается моего аромата, я сильно балдею, очень очень нравится, но я с удовольствием приду снова, чтобы раскрыть какие то новые оттенки ароматов для себя. Спасибо тебе большое за эту возможность прикоснуться к прекрасному. Это было прям по особенному прекрасно, а еще время пролетело как один миг."><figcaption>О личном парфюме</figcaption></figure>
+      <figure><img src="otzyvy/parfyum-2.jpg?v=2" width="800" height="714" loading="lazy" alt="Скриншот отзыва: Приветик. Была у мамы, видела масла. Это восторг. Это так вкусно. Я тоже себе хочу, но поменьше пока флакончик. Сколько по стоимости будет такой же флакончик, что ты маме подарила, и встреча с тобой?"><figcaption>О личном парфюме</figcaption></figure>
       <figure><img src="otzyvy/liv-1.jpg?v=3" width="800" height="1415" loading="lazy" alt="Скриншот отзыва: Теперь по комплекту. Ткань невероятно приятная к телу, швы нигде не давят, всё очень комфортно. Грудь лиф особо не поддерживает, но за счёт его свободного, объёмного кроя это совершенно незаметно. Да и, как мне кажется, здесь акцент не столько на эстетике, сколько на комфорте, а с этим комплект справляется прекрасно. Я вообще планирую носить его не только в баню, но и дома, в том числе спать в нём. Настолько приятная ткань, что хочется буквально в нём жить. На баню обязательно приду в комплекте, там уже полноценно его затестим. Но первые впечатления очень положительные! Особенно понравилось, насколько он мягкий, приятный к телу и комфортный."><figcaption>О банном комплекте «ЛиВ»</figcaption></figure>
       <figure><img src="otzyvy/liv-2.jpg?v=2" width="800" height="860" loading="lazy" alt="Скриншот отзыва: Спасибо вам за этот комплект и что не побоялись взяться за то, что еще не делали. Пусть будет больше заказов и благодарных клиентов. Мы очень довольны, и на самом деле для банного комплекта все эти нюансы с размерами и длиной не критичны. Теперь ждём, когда внедрите новые элементы одежды для бани в производство. И надеюсь, в скором времени встретимся на парение с вами."><figcaption>О банном комплекте «ЛиВ»</figcaption></figure>
       </div>
@@ -185,6 +260,8 @@
     <p class="allrev"><a class="btn btn-main" href="index.html#contacts">Записаться</a></p>
   </div>
 </section>
+<div class="fernbed" aria-hidden="true"><canvas class="fern" data-mode="bed" data-seed="3"></canvas></div>
+
 </main>
 
 <footer>
@@ -207,5 +284,6 @@
 })();
 </script>
 
+<script src="rasteniya/paporotnik.js" defer></script>
 </body>
 </html>
