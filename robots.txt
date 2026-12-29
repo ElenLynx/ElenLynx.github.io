@@ -22,4 +22,4 @@ User-agent: YandexBot
 User-agent: YandexAdditional
 Allow: /
 
-Sitemap: https://elenlynx.github.io/sitemap.xml
+Sitemap: https://elenaorlova74.ru/sitemap.xml
