@@ -1,25 +1,29 @@
-# Всем поисковым роботам и роботам нейросетей можно читать весь сайт.
+# Сайт открыт для всех поисковых роботов и роботов нейросетей.
 
 User-agent: *
 Allow: /
 
-# Роботы нейросетей и поисковиков: разрешены явно.
-User-agent: GPTBot
+# Поиск и ответы нейросетей: разрешено явно.
+User-agent: Googlebot
+User-agent: YandexBot
+User-agent: YandexAdditional
+User-agent: Bingbot
+User-agent: Applebot
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
-User-agent: ClaudeBot
 User-agent: Claude-SearchBot
 User-agent: Claude-User
 User-agent: PerplexityBot
 User-agent: Perplexity-User
+Allow: /
+
+# Роботы, которые собирают тексты для обучения нейросетей: весь сайт, кроме одной служебной страницы.
+User-agent: GPTBot
+User-agent: ClaudeBot
 User-agent: Google-Extended
-User-agent: Googlebot
-User-agent: Bingbot
-User-agent: Applebot
 User-agent: Applebot-Extended
 User-agent: CCBot
-User-agent: YandexBot
-User-agent: YandexAdditional
+Disallow: /keisy/
 Allow: /
 
 Sitemap: https://elenaorlova74.ru/sitemap.xml
